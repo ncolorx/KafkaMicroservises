@@ -1,0 +1,19 @@
+# MongoDB
+spring.data.mongodb.host=mongodb
+spring.data.mongodb.port=27017
+spring.data.mongodb.database=service_a_db
+
+# REST target (Service B)
+service-b.url=http://service-b:8082/api/process
+
+# Kafka
+spring.kafka.bootstrap-servers=kafka:9092
+spring.kafka.consumer.group-id=service-a
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
+spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.properties.spring.json.trusted.packages=*
+
+# App
+spring.application.name=service-a
+server.port=8081

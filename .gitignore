@@ -1,0 +1,22 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Build outputs
+/build/
+.gradle/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Docker
+*.pid
+
+# Env files
+.env
+
+# Other temporary
+out/
