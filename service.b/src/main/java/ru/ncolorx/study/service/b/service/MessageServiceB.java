@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import ru.ncolorx.study.service.b.dto.OutgoingMessage;
@@ -34,30 +33,25 @@ public class MessageServiceB {
     }
 
 
-    public void handleMessage(RequestMessage message){
+    public void handleMessage(RequestMessage message) {
+        log.info("Received message from Service A (type={})", message.getType());
         IncomingMessage incomingMessage = messageMapper.mapIn(message);
 
 
-
-        if("important".equalsIgnoreCase(incomingMessage.getType()))
-        {
+        if ("important".equalsIgnoreCase(incomingMessage.getType())) {
             log.info("Caching message {} with TTL 5 min", incomingMessage.getId());
             redisTemplate.opsForValue().set(incomingMessage.getId(), message, 5, TimeUnit.MINUTES);
         }
 
-        try{
+        try {
             OutgoingMessage outgoingMessage = messageMapper.mapOut(incomingMessage);
-            log.info("Sending message to Service C at {}", serviceCUrl);
             restTemplate.postForObject(serviceCUrl, outgoingMessage, Void.class);
             log.info("Message processed successfully.");
-        }
-        catch (RestClientException e){
-            log.error("Error sending to serviceC {}",  e.getMessage());
+        } catch (RestClientException e) {
+            log.error("Error sending to serviceC {}", e.getMessage());
         }
 
     }
-
-
 
 
 }

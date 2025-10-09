@@ -8,5 +8,6 @@ import ru.ncolorx.study.service.c.model.MessageEntity;
 @Mapper(componentModel = "spring")
 public interface MessageMapper {
     MessageEntity mapIn(RequestMessage requestMessage);
+
     OutgoingMessage mapOut(MessageEntity messageEntity);
 }

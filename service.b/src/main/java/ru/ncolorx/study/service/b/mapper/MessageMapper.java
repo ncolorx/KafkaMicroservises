@@ -9,5 +9,6 @@ import ru.ncolorx.study.service.b.model.IncomingMessage;
 @Mapper
 public interface MessageMapper {
     IncomingMessage mapIn(RequestMessage message);
+
     OutgoingMessage mapOut(IncomingMessage message);
 }

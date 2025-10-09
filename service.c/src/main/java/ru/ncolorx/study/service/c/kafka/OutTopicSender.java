@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 import ru.ncolorx.study.service.c.dto.OutgoingMessage;
 
 
-
 @Component
 @Slf4j
 public class OutTopicSender {

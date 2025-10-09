@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import ru.ncolorx.study.service.a.model.IncomingMessage;
 
 @Repository
-public interface MessageRepository extends MongoRepository<IncomingMessage, String > {
+public interface MessageRepository extends MongoRepository<IncomingMessage, String> {
 
 }

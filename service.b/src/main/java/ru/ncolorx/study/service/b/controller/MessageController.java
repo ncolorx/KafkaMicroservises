@@ -17,7 +17,7 @@ public class MessageController {
     private final MessageServiceB messageServiceB;
 
     @Autowired
-    public MessageController(MessageServiceB messageServiceB){
+    public MessageController(MessageServiceB messageServiceB) {
         this.messageServiceB = messageServiceB;
     }
 

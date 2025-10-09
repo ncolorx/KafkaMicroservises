@@ -25,12 +25,18 @@ public class MessageServiceC {
 
     @Transactional
     public OutgoingMessage proccessOutgoingMessage(RequestMessage requestMessage) {
-        MessageEntity messageEntity =  messageMapper.mapIn(requestMessage);
-        log.info("Saving message to PostgreSQL: {}", requestMessage);
-        messageRepository.save(messageEntity);
-        log.info("Message successfully saved with id={}", messageEntity.getId());
-        return messageMapper.mapOut(messageEntity);
 
+        try {
+            log.info("Received message from Service B (type={})", requestMessage.getType());
+            MessageEntity messageEntity = messageMapper.mapIn(requestMessage);
+            messageRepository.save(messageEntity);
+            log.info("Message saved to PostgreSQL with id={}", messageEntity.getId());
+            return messageMapper.mapOut(messageEntity);
+
+        } catch (Exception e) {
+            log.error("Failed to process message from Service B: {}", e.getMessage(), e);
+            throw e;
+        }
     }
 
 

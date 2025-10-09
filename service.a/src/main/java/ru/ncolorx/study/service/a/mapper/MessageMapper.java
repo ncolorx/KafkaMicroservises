@@ -6,5 +6,5 @@ import ru.ncolorx.study.service.a.model.IncomingMessage;
 
 @Mapper(componentModel = "spring")
 public interface MessageMapper {
-MessageRequest map(IncomingMessage message);
+    MessageRequest map(IncomingMessage message);
 }
